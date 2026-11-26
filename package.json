@@ -1,0 +1,11 @@
+{
+  "name": "pequenas-acoes",
+  "version": "2.0.0",
+  "description": "Missões fora das telas para crianças, com prêmios vindos de doações da comunidade.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "Camila Satie <camilasatie99@gmail.com>",
+  "license": "MIT"
+}
