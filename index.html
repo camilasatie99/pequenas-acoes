@@ -1,321 +1,171 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pequenas Ações | Mogi das Cruzes</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-        body { font-family: 'Fredoka', sans-serif; }
-        
-        /* Animação para o Modal */
-        @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .modal-animate { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-
-        /* Fundo divertido */
-        .bg-pattern {
-            background-color: #f0f9ff;
-            background-image: radial-gradient(#bae6fd 2px, transparent 2px);
-            background-size: 30px 30px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pequenas Ações | Mogi das Cruzes</title>
+  <meta name="description" content="Missões fora das telas para crianças de Mogi das Cruzes, com prêmios vindos de doações da comunidade.">
+  <meta name="author" content="Camila Satie">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-pattern text-gray-700">
+<body>
+  <a class="pular" href="#missoes">Pular para as missões</a>
 
-    <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full z-50 top-0 border-b border-blue-100">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-rocket text-3xl text-blue-500"></i>
-                <div>
-                    <h1 class="text-xl font-bold text-blue-600 leading-none">Pequenas Ações</h1>
-                    <span class="text-xs text-gray-400">Mogi das Cruzes</span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <div class="hidden md:flex flex-col items-end mr-2">
-                    <span class="text-xs font-bold text-gray-400 uppercase">Nível Atual</span>
-                    <span id="nivel-usuario" class="text-sm font-bold text-purple-600">Iniciante</span>
-                </div>
-                <div class="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full font-bold shadow-md flex items-center gap-2 transition-transform transform hover:scale-105 cursor-default">
-                    <i class="fa-solid fa-star"></i>
-                    <span id="placar-pontos">0</span>
-                </div>
-            </div>
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="marca" href="#inicio" aria-label="Pequenas Ações, início">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--azul)"/><path d="M20 8c5 3 7 8 7 13l-3 5h-8l-3-5c0-5 2-10 7-13z" fill="#fff"/><circle cx="20" cy="17" r="2.6" fill="var(--azul)"/><path d="M16 26l-4 4 5-1M24 26l4 4-5-1" fill="#fff"/><path d="M18 29h4l-2 5z" fill="var(--amarelo)"/></svg>
+        <span><b>Pequenas Ações</b><small>Mogi das Cruzes</small></span>
+      </a>
+      <div class="topo-acoes">
+        <button class="chip-perfil" id="btn-perfil" type="button" aria-haspopup="dialog">
+          <span class="avatar" id="topo-avatar">👤</span><span id="topo-nome">Entrar</span>
+        </button>
+        <div class="placar" aria-live="polite" title="Pontos disponíveis">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>
+          <span id="placar-pontos">0</span>
         </div>
-    </nav>
+      </div>
+    </div>
+  </header>
 
-    <div class="h-20"></div>
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-texto">
+        <p class="selo">Missões do dia, longe das telas</p>
+        <h1>Troque telas por <span>aventuras!</span></h1>
+        <p class="lead">Leia, brinque, ajude em casa e crie. Um adulto confirma cada missão, e os pontos viram prêmios doados pela comunidade.</p>
+        <div class="hero-botoes">
+          <a class="btn btn-azul" href="#missoes">Ver missões de hoje</a>
+          <a class="btn btn-claro" href="#doar">Quero doar um prêmio</a>
+        </div>
+      </div>
+      <aside class="cartao-perfil" id="cartao-perfil" aria-live="polite"></aside>
+    </section>
 
-    <header class="container mx-auto px-4 py-10 text-center">
-        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">🎯 Missão Diária</span>
-        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Troque telas por <span class="text-blue-500">Aventuras!</span></h2>
-        <p class="text-lg text-gray-500 max-w-2xl mx-auto">
-            Complete desafios no mundo real, ganhe pontos e troque por prêmios incríveis. 
-            Vamos começar?
+    <section class="wrap bloco" aria-labelledby="como-h">
+      <h2 id="como-h">Como funciona</h2>
+      <ol class="passos">
+        <li><span class="passo-n">1</span><h3>A criança faz a missão</h3><p>Ler um livro, brincar lá fora, desenhar, ajudar em casa.</p></li>
+        <li><span class="passo-n">2</span><h3>Um adulto confirma</h3><p>Com o PIN do responsável, os pontos entram na conta.</p></li>
+        <li><span class="passo-n">3</span><h3>Pontos viram prêmios</h3><p>Os prêmios são doações da comunidade de Mogi das Cruzes.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap bloco" id="missoes" aria-labelledby="missoes-h">
+      <div class="bloco-topo">
+        <h2 id="missoes-h">Missões de hoje</h2>
+        <p class="nota">Cada missão vale uma vez por dia.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar missões por tipo"></div>
+      <div class="grade-missoes" id="grade-missoes"></div>
+    </section>
+
+    <section class="wrap bloco painel-adulto" id="adultos" aria-labelledby="adultos-h">
+      <div class="bloco-topo">
+        <h2 id="adultos-h">Para os responsáveis</h2>
+        <p class="nota">Confirme as missões que a criança realmente fez.</p>
+      </div>
+      <div id="lista-pendentes"></div>
+    </section>
+
+    <section class="wrap bloco" id="loja" aria-labelledby="loja-h">
+      <div class="bloco-topo">
+        <h2 id="loja-h">Prêmios doados</h2>
+        <p class="nota">Os prêmios abaixo são exemplos. O estoque mostra quantos ainda existem.</p>
+      </div>
+      <div class="grade-premios" id="grade-premios"></div>
+      <div id="meus-premios"></div>
+    </section>
+
+    <section class="wrap bloco" aria-labelledby="impacto-h">
+      <h2 id="impacto-h">Impacto neste aparelho</h2>
+      <ul class="impacto" id="impacto"></ul>
+    </section>
+
+    <section class="wrap bloco doar" id="doar" aria-labelledby="doar-h">
+      <div>
+        <h2 id="doar-h">Quer doar um prêmio?</h2>
+        <p>Livros, materiais escolares, ingressos ou lanches ajudam as crianças a trocar horas de tela por experiências reais. Escreva para a equipe do projeto:</p>
+        <p class="email-doacao"><span id="email-projeto">camilasatie99@gmail.com</span>
+          <button class="btn-mini" id="copiar-email" type="button">Copiar e-mail</button>
+          <a class="btn-mini" href="mailto:camilasatie99@gmail.com?subject=Quero%20doar%20para%20o%20Pequenas%20A%C3%A7%C3%B5es">Abrir e-mail</a>
         </p>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main class="container mx-auto px-4 pb-20">
-        
-        <h3 class="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-green-500"></i> Desafios Disponíveis
-        </h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <div class="bg-white rounded-3xl p-6 shadow-lg border-b-8 border-blue-400 hover:-translate-y-2 transition duration-300">
-                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mb-4 text-blue-500">
-                    📖
-                </div>
-                <h4 class="text-xl font-bold mb-2">Leitura Mágica</h4>
-                <p class="text-gray-400 text-sm mb-4">Leia 5 páginas de um livro físico (nada de tablet!).</p>
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded text-gray-500">Educação</span>
-                    <span class="text-blue-600 font-bold">+50 Pontos</span>
-                </div>
-                <button onclick="completarDesafio(50, 'Leitura Mágica', 'blue')" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl transition shadow-blue-200 shadow-lg">
-                    Concluir Tarefa
-                </button>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 shadow-lg border-b-8 border-green-400 hover:-translate-y-2 transition duration-300">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mb-4 text-green-500">
-                    ⚽
-                </div>
-                <h4 class="text-xl font-bold mb-2">Movimento Total</h4>
-                <p class="text-gray-400 text-sm mb-4">Brinque ao ar livre ou pratique um esporte por 30min.</p>
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded text-gray-500">Saúde</span>
-                    <span class="text-green-600 font-bold">+80 Pontos</span>
-                </div>
-                <button onclick="completarDesafio(80, 'Movimento Total', 'green')" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition shadow-green-200 shadow-lg">
-                    Concluir Tarefa
-                </button>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 shadow-lg border-b-8 border-purple-400 hover:-translate-y-2 transition duration-300">
-                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-3xl mb-4 text-purple-500">
-                    🎨
-                </div>
-                <h4 class="text-xl font-bold mb-2">Pequeno Artista</h4>
-                <p class="text-gray-400 text-sm mb-4">Faça um desenho para alguém da sua família.</p>
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded text-gray-500">Social</span>
-                    <span class="text-purple-600 font-bold">+60 Pontos</span>
-                </div>
-                <button onclick="completarDesafio(60, 'Pequeno Artista', 'purple')" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-xl transition shadow-purple-200 shadow-lg">
-                    Concluir Tarefa
-                </button>
-            </div>
-        </div>
-
-        <h3 class="text-2xl font-bold mt-16 mb-6 text-gray-800 flex items-center gap-2">
-            <i class="fa-solid fa-gift text-pink-500"></i> Recompensas (Loja)
-        </h3>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <div id="reward-kit" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 transition-all duration-300 opacity-60 grayscale">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="text-4xl">✏️</div>
-                    <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 rounded">300 pts</span>
-                </div>
-                <h5 class="font-bold text-gray-800 text-xl">Kit Escolar</h5>
-                <p class="text-sm text-gray-400 mb-4">Lápis, Borracha e Caderno.</p>
-                <button onclick="resgatarPremio(300, 'Kit Escolar')" disabled class="w-full bg-gray-300 text-gray-500 font-bold py-3 rounded-xl cursor-not-allowed transition-colors flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-lock"></i> Bloqueado
-                </button>
-            </div>
-
-            <div id="reward-cinema" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 transition-all duration-300 opacity-60 grayscale">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="text-4xl">🎟️</div>
-                    <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 rounded">500 pts</span>
-                </div>
-                <h5 class="font-bold text-gray-800 text-xl">Cinema</h5>
-                <p class="text-sm text-gray-400 mb-4">Ingresso para filme infantil.</p>
-                <button onclick="resgatarPremio(500, 'Ingresso Cinema')" disabled class="w-full bg-gray-300 text-gray-500 font-bold py-3 rounded-xl cursor-not-allowed transition-colors flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-lock"></i> Bloqueado
-                </button>
-            </div>
-
-            <div id="reward-lanche" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 transition-all duration-300 opacity-60 grayscale">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="text-4xl">🍔</div>
-                    <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 rounded">800 pts</span>
-                </div>
-                <h5 class="font-bold text-gray-800 text-xl">Combo Kids</h5>
-                <p class="text-sm text-gray-400 mb-4">Vale lanche completo.</p>
-                <button onclick="resgatarPremio(800, 'Combo Kids')" disabled class="w-full bg-gray-300 text-gray-500 font-bold py-3 rounded-xl cursor-not-allowed transition-colors flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-lock"></i> Bloqueado
-                </button>
-            </div>
-        </div>
-
-    </main>
-
-    <footer class="bg-gray-800 text-white py-10 mt-10">
-        <div class="container mx-auto px-4 text-center">
-            <p class="opacity-50 text-sm mb-4">Projeto de Extensão Universitária • UNINTER</p>
-            <p class="font-bold text-lg">Pequenas Ações, Grandes Recompensas 🌟</p>
-            <div class="mt-4 flex justify-center gap-4 text-2xl">
-                <i class="fa-brands fa-instagram hover:text-pink-500 cursor-pointer transition"></i>
-                <i class="fa-brands fa-facebook hover:text-blue-500 cursor-pointer transition"></i>
-            </div>
-            <p class="mt-8 text-xs text-gray-600">Desenvolvido com carinho para as famílias de Mogi das Cruzes.</p>
-        </div>
-    </footer>
-
-    <div id="modal-sucesso" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center px-4">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center relative modal-animate shadow-2xl">
-            <button onclick="fecharModais()" class="absolute top-4 right-4 text-gray-300 hover:text-gray-600">
-                <i class="fa-solid fa-xmark text-2xl"></i>
-            </button>
-            
-            <div class="text-6xl mb-4 animate-bounce">🎉</div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-2">Parabéns!</h3>
-            <p class="text-gray-500 mb-6">Você completou o desafio <strong id="modal-nome-desafio" class="text-blue-500">...</strong> e ganhou pontos!</p>
-            
-            <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 mb-6">
-                <span class="block text-xs text-yellow-600 font-bold uppercase tracking-wider">Total Acumulado</span>
-                <span id="modal-pontos-total" class="text-3xl font-black text-yellow-500">0</span>
-            </div>
-
-            <button onclick="fecharModais()" class="w-full bg-gray-800 text-white font-bold py-3 rounded-xl hover:bg-gray-900 transition">
-                Continuar
-            </button>
-        </div>
+  <footer class="rodape">
+    <div class="wrap">
+      <p><b>Pequenas Ações, grandes recompensas.</b></p>
+      <p>Projeto de extensão universitária · UNINTER · Mogi das Cruzes</p>
+      <p>Desenvolvido por <a href="https://github.com/camilasatie99" target="_blank" rel="noopener">Camila Satie</a>. Os dados ficam salvos só neste aparelho.</p>
+      <button class="link-reset" id="btn-reset" type="button">Apagar dados deste aparelho</button>
     </div>
+  </footer>
 
-    <div id="modal-cupom" class="fixed inset-0 bg-black/60 z-[70] hidden flex items-center justify-center px-4">
-        <div class="bg-white rounded-xl max-w-sm w-full relative modal-animate shadow-2xl overflow-hidden">
-            <div class="bg-pink-500 p-4 text-white text-center relative">
-                <h3 class="font-bold text-lg uppercase tracking-widest">Vale Recompensa</h3>
-                <div class="absolute -bottom-2 w-full left-0 h-4 bg-white rounded-t-xl"></div>
-            </div>
-            
-            <div class="p-6 text-center bg-white">
-                <p class="text-xs text-gray-400 uppercase mb-1">Prêmio Resgatado</p>
-                <h2 id="cupom-nome-premio" class="text-2xl font-bold text-gray-800 mb-4">Kit Escolar</h2>
-                
-                <div class="bg-gray-100 p-4 rounded-lg mb-4 border-dashed border-2 border-gray-300">
-                    <p class="text-xs text-gray-500 mb-1">Apresente este código ao professor:</p>
-                    <p id="cupom-codigo" class="text-xl font-mono font-bold text-gray-800 tracking-widest">#TOKEN-123</p>
-                </div>
+  <!-- Janelas -->
+  <dialog id="dlg-perfil" aria-labelledby="dlg-perfil-h">
+    <form method="dialog" class="dlg-fechar"><button aria-label="Fechar">×</button></form>
+    <h2 id="dlg-perfil-h">Quem vai jogar?</h2>
+    <ul class="lista-perfis" id="lista-perfis"></ul>
+    <form id="form-perfil" class="form-perfil">
+      <h3>Novo perfil</h3>
+      <label for="nome-crianca">Nome da criança</label>
+      <input id="nome-crianca" name="nome" maxlength="20" autocomplete="off" required>
+      <fieldset>
+        <legend>Escolha um bichinho</legend>
+        <div class="avatares" id="avatares"></div>
+      </fieldset>
+      <p class="erro" id="erro-perfil" role="alert"></p>
+      <button class="btn btn-azul" type="submit">Criar perfil</button>
+    </form>
+  </dialog>
 
-                <p class="text-[10px] text-gray-400">Válido apenas na unidade escolar de Mogi das Cruzes. Capture a tela.</p>
-            </div>
+  <dialog id="dlg-pin" aria-labelledby="dlg-pin-h">
+    <form method="dialog" class="dlg-fechar"><button aria-label="Fechar">×</button></form>
+    <h2 id="dlg-pin-h">PIN do responsável</h2>
+    <p id="pin-texto"></p>
+    <form id="form-pin">
+      <label for="pin">PIN de 4 números</label>
+      <input id="pin" name="pin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" required>
+      <p class="erro" id="erro-pin" role="alert"></p>
+      <button class="btn btn-azul" type="submit" id="pin-ok">Confirmar</button>
+    </form>
+  </dialog>
 
-            <div class="p-4 bg-gray-50 border-t border-gray-100">
-                <button onclick="fecharModais()" class="w-full bg-gray-800 text-white font-bold py-3 rounded-xl hover:bg-gray-900">
-                    Fechar Cupom
-                </button>
-            </div>
-        </div>
+  <dialog id="dlg-sucesso" aria-labelledby="dlg-sucesso-h" class="dlg-centro">
+    <div class="festa" aria-hidden="true">🎉</div>
+    <h2 id="dlg-sucesso-h">Muito bem!</h2>
+    <p id="sucesso-texto"></p>
+    <form method="dialog"><button class="btn btn-escuro">Continuar</button></form>
+  </dialog>
+
+  <dialog id="dlg-cupom" aria-labelledby="dlg-cupom-h" class="dlg-cupom">
+    <div class="cupom-topo"><h2 id="dlg-cupom-h">Vale recompensa</h2></div>
+    <p class="cupom-rotulo">Prêmio resgatado</p>
+    <p class="cupom-premio" id="cupom-premio"></p>
+    <div class="cupom-codigo"><span>Mostre este código à equipe do projeto</span><b id="cupom-codigo"></b></div>
+    <p class="nota">O código também fica salvo em "Meus prêmios".</p>
+    <form method="dialog"><button class="btn btn-escuro">Fechar</button></form>
+  </dialog>
+
+  <dialog id="dlg-reset" aria-labelledby="dlg-reset-h">
+    <h2 id="dlg-reset-h">Apagar todos os dados?</h2>
+    <p>Perfis, pontos, prêmios resgatados e o PIN deste aparelho serão apagados. Não dá para desfazer.</p>
+    <div class="linha-botoes">
+      <form method="dialog"><button class="btn btn-claro">Cancelar</button></form>
+      <button class="btn btn-perigo" id="confirmar-reset" type="button">Apagar tudo</button>
     </div>
+  </dialog>
 
-    <script>
-        // Carrega pontos salvos ou começa do zero
-        let pontos = parseInt(localStorage.getItem('pontosUsuario')) || 0;
-        
-        // Atualiza a tela ao abrir
-        atualizarInterface();
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-        function atualizarInterface() {
-            // 1. Atualiza número
-            document.getElementById('placar-pontos').innerText = pontos;
-            
-            // 2. Atualiza NÍVEL
-            const nivelLabel = document.getElementById('nivel-usuario');
-            if (pontos < 100) {
-                nivelLabel.innerText = "Iniciante";
-                nivelLabel.className = "text-sm font-bold text-gray-500";
-            } else if (pontos < 500) {
-                nivelLabel.innerText = "Explorador";
-                nivelLabel.className = "text-sm font-bold text-blue-500";
-            } else {
-                nivelLabel.innerText = "Mestre das Ações";
-                nivelLabel.className = "text-sm font-bold text-purple-600";
-            }
-
-            // 3. Verifica LOJA (Desbloqueio)
-            verificarLoja('reward-kit', 300);
-            verificarLoja('reward-cinema', 500);
-            verificarLoja('reward-lanche', 800);
-        }
-
-        // Função que verifica cada item da loja
-        function verificarLoja(idElemento, custo) {
-            const card = document.getElementById(idElemento);
-            const btn = card.querySelector('button');
-
-            if (pontos >= custo) {
-                // Desbloqueia (Fica colorido e clicável)
-                card.classList.remove('opacity-60', 'grayscale');
-                card.classList.add('border-green-400', 'ring-2', 'ring-green-100'); // Destaque visual
-                btn.disabled = false;
-                btn.innerHTML = 'Resgatar Agora';
-                btn.className = "w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-green-200";
-            } else {
-                // Bloqueia
-                card.classList.add('opacity-60', 'grayscale');
-                card.classList.remove('border-green-400', 'ring-2', 'ring-green-100');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-lock"></i> Bloqueado';
-                btn.className = "w-full bg-gray-300 text-gray-500 font-bold py-3 rounded-xl cursor-not-allowed transition-colors flex items-center justify-center gap-2";
-            }
-        }
-
-        function completarDesafio(qtdPontos, nomeDesafio, corTema) {
-            // Soma pontos
-            pontos += qtdPontos;
-            
-            // Salva no navegador
-            localStorage.setItem('pontosUsuario', pontos);
-            
-            // Atualiza interface
-            atualizarInterface();
-            
-            // Prepara e mostra o Modal de SUCESSO
-            document.getElementById('modal-nome-desafio').innerText = nomeDesafio;
-            document.getElementById('modal-nome-desafio').className = `text-${corTema}-500`; 
-            document.getElementById('modal-pontos-total').innerText = pontos;
-            
-            const modal = document.getElementById('modal-sucesso');
-            modal.classList.remove('hidden');
-        }
-
-        function resgatarPremio(custo, nomePremio) {
-            if (pontos >= custo) {
-                // Desconta os pontos
-                pontos -= custo;
-                localStorage.setItem('pontosUsuario', pontos);
-                atualizarInterface();
-
-                // Gera código aleatório
-                const codigoRandom = '#' + Math.random().toString(36).substr(2, 6).toUpperCase();
-
-                // Preenche e abre o Cupom
-                document.getElementById('cupom-nome-premio').innerText = nomePremio;
-                document.getElementById('cupom-codigo').innerText = codigoRandom;
-                document.getElementById('modal-cupom').classList.remove('hidden');
-            }
-        }
-
-        function fecharModais() {
-            document.getElementById('modal-sucesso').classList.add('hidden');
-            document.getElementById('modal-cupom').classList.add('hidden');
-        }
-    </script>
+  <script src="js/dados.js"></script>
+  <script src="js/logica.js"></script>
+  <script src="js/app.js"></script>
 </body>
-</html> 
+</html>
