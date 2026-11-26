@@ -89,7 +89,19 @@
     <section class="wrap bloco doar" id="doar" aria-labelledby="doar-h">
       <div>
         <h2 id="doar-h">Quer doar um prêmio?</h2>
-        <p>Livros, materiais escolares, ingressos ou lanches ajudam as crianças a trocar horas de tela por experiências reais. Escreva para a equipe do projeto:</p>
+        <p>Livros, materiais escolares, ingressos ou lanches ajudam as crianças a trocar horas de tela por experiências reais.</p>
+        <form id="form-doacao" class="form-doacao" hidden>
+          <div class="campos">
+            <label>Seu nome ou empresa<input name="nome" maxlength="80" required autocomplete="organization"></label>
+            <label>E-mail para contato<input name="email" type="email" maxlength="120" required autocomplete="email"></label>
+            <label>O que você quer doar<input name="item" maxlength="120" required placeholder="Ex.: 10 livros infantis"></label>
+            <label>Quantidade<input name="quantidade" type="number" min="1" max="500" value="1" required></label>
+          </div>
+          <label>Mensagem (opcional)<textarea name="mensagem" maxlength="500" rows="2"></textarea></label>
+          <button class="btn btn-amarelo" type="submit">Enviar doação</button>
+          <p class="retorno" id="doacao-retorno" role="status"></p>
+        </form>
+        <p id="doacao-demo">Escreva para a equipe do projeto e combinamos a entrega:</p>
         <p class="email-doacao"><span id="email-projeto">camilasatie99@gmail.com</span>
           <button class="btn-mini" id="copiar-email" type="button">Copiar e-mail</button>
           <a class="btn-mini" href="mailto:camilasatie99@gmail.com?subject=Quero%20doar%20para%20o%20Pequenas%20A%C3%A7%C3%B5es">Abrir e-mail</a>
@@ -102,8 +114,9 @@
     <div class="wrap">
       <p><b>Pequenas Ações, grandes recompensas.</b></p>
       <p>Projeto de extensão universitária · UNINTER · Mogi das Cruzes</p>
-      <p>Desenvolvido por <a href="https://github.com/camilasatie99" target="_blank" rel="noopener">Camila Satie</a>. Os dados ficam salvos só neste aparelho.</p>
-      <button class="link-reset" id="btn-reset" type="button">Apagar dados deste aparelho</button>
+      <p>Desenvolvido por <a href="https://github.com/camilasatie99" target="_blank" rel="noopener">Camila Satie</a>. <span id="modo-texto"></span></p>
+      <button class="link-reset" id="btn-reset" type="button" hidden>Apagar dados deste aparelho</button>
+      <button class="link-reset" id="btn-sair" type="button" hidden>Sair da conta</button>
     </div>
   </footer>
 
@@ -123,6 +136,35 @@
       <p class="erro" id="erro-perfil" role="alert"></p>
       <button class="btn btn-azul" type="submit">Criar perfil</button>
     </form>
+    <button class="link-reset" id="perfil-sair" type="button" hidden>Sair da conta</button>
+  </dialog>
+
+  <dialog id="dlg-conta" aria-labelledby="dlg-conta-h">
+    <form method="dialog" class="dlg-fechar"><button aria-label="Fechar">×</button></form>
+    <h2 id="dlg-conta-h">Área do responsável</h2>
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" data-aba="entrar" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" data-aba="cadastro" aria-selected="false">Criar conta</button>
+    </div>
+    <form id="form-entrar">
+      <label for="entrar-email">E-mail</label>
+      <input id="entrar-email" name="email" type="email" autocomplete="email" required>
+      <label for="entrar-senha">Senha</label>
+      <input id="entrar-senha" name="senha" type="password" autocomplete="current-password" required>
+      <button class="btn btn-azul" type="submit">Entrar</button>
+    </form>
+    <form id="form-cadastro" hidden>
+      <label for="cad-nome">Seu nome</label>
+      <input id="cad-nome" name="nome" maxlength="60" autocomplete="name" required>
+      <label for="cad-email">E-mail</label>
+      <input id="cad-email" name="email" type="email" autocomplete="email" required>
+      <label for="cad-senha">Senha (mínimo 8 caracteres)</label>
+      <input id="cad-senha" name="senha" type="password" minlength="8" autocomplete="new-password" required>
+      <label for="cad-pin">PIN de 4 números (para confirmar as missões)</label>
+      <input id="cad-pin" name="pin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" required>
+      <button class="btn btn-azul" type="submit">Criar conta</button>
+    </form>
+    <p class="erro" id="erro-conta" role="alert"></p>
   </dialog>
 
   <dialog id="dlg-pin" aria-labelledby="dlg-pin-h">
@@ -166,6 +208,7 @@
 
   <script src="js/dados.js"></script>
   <script src="js/logica.js"></script>
+  <script src="js/fontes.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

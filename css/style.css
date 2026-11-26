@@ -229,3 +229,18 @@ dialog form .btn { width: 100%; }
 
 .aviso { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 700; transition: transform .3s ease; z-index: 50; max-width: calc(100vw - 32px); }
 .aviso.ver { transform: translate(-50%, 0); }
+
+/* Conta e doação */
+.abas { display: flex; gap: 6px; background: var(--ceu); padding: 4px; border-radius: 14px; margin-bottom: 16px; }
+.abas button { flex: 1; border: 0; background: none; padding: 8px; border-radius: 10px; font-weight: 800; cursor: pointer; color: var(--suave); }
+.abas button[aria-selected="true"] { background: var(--papel); color: var(--tinta); box-shadow: 0 2px 6px rgba(31, 42, 68, .08); }
+#perfil-sair { display: block; margin: 14px auto 0; }
+.form-doacao { display: grid; gap: 12px; margin-top: 6px; }
+.form-doacao[hidden] { display: none; }
+.form-doacao .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-doacao .campos { grid-template-columns: 1fr; } }
+.form-doacao label { display: grid; gap: 4px; font-weight: 700; color: #fff; font-size: 14px; }
+.form-doacao input, .form-doacao textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--tinta); }
+.form-doacao input:focus, .form-doacao textarea:focus { outline: none; border-color: var(--amarelo); }
+.btn-amarelo { background: var(--amarelo); color: var(--amarelo-tinta); justify-self: start; box-shadow: 0 4px 0 #E0A800; }
+.retorno { color: #fff !important; font-weight: 700; min-height: 1.4em; }
