@@ -38,6 +38,15 @@ Erros seguem sempre o mesmo formato, com uma mensagem pronta para mostrar na tel
 | POST 🔒 | `/conclusoes/{id}/decisao` | Confirma ou recusa com o PIN (`aprovar`, `pin`). Só a confirmação soma pontos |
 | POST 🔒 | `/criancas/{id}/resgates` | Troca pontos por um prêmio (`premioId`). Baixa o estoque e devolve um código |
 
+## Assistente
+
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| GET | `/assistente/status` | Diz se o assistente está ligado e o limite de perguntas por dia |
+| POST 🔒 | `/assistente` | Faz uma pergunta (`pergunta`, de 3 a 500 caracteres). Devolve `resposta`, `sugestoes` conferidas e `uso` (passos, tokens e perguntas restantes). 429 ao passar do limite diário, 503 se o modelo não responder |
+
+Veja como o agente funciona em [ASSISTENTE.md](ASSISTENTE.md).
+
 ## Equipe do projeto
 
 | Método | Rota | O que faz |

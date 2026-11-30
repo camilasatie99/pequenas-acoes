@@ -9,6 +9,10 @@ services:
       PA_SEGREDO_JWT: ${PA_SEGREDO_JWT:-troque-este-segredo-por-um-texto-longo-e-aleatorio}
       PA_ADMIN_EMAIL: ${PA_ADMIN_EMAIL:-equipe@pequenasacoes.org}
       PA_ADMIN_SENHA: ${PA_ADMIN_SENHA:-troque-esta-senha}
+      PA_IA_PROVEDOR: ${PA_IA_PROVEDOR:-}
+      PA_IA_CHAVE: ${PA_IA_CHAVE:-}
+      PA_IA_MODELO: ${PA_IA_MODELO:-}
+      PA_IA_LIMITE_DIA: ${PA_IA_LIMITE_DIA:-20}
     volumes:
       - dados:/dados
     healthcheck:

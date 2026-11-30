@@ -18,4 +18,4 @@ RUN useradd --create-home pa && mkdir -p /dados && chown pa /dados
 USER pa
 WORKDIR /app/backend
 EXPOSE 8000
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--preload", "app:create_app()"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "90", "--preload", "app:create_app()"]

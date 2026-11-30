@@ -2,7 +2,7 @@
 
 Missões fora das telas para crianças de Mogi das Cruzes. A criança faz uma atividade no mundo real, um adulto confirma com um PIN e os pontos viram prêmios doados pela comunidade.
 
-Projeto de extensão universitária da UNINTER, agora com back-end em **Python + Flask**, banco **SQLite**, autenticação **JWT**, testes automatizados, **Docker** e CI no **GitHub Actions**.
+Projeto de extensão universitária da UNINTER, agora com back-end em **Python + Flask**, banco **SQLite**, autenticação **JWT**, um **assistente com IA (agente com tool calling)**, testes automatizados, **Docker** e CI no **GitHub Actions**.
 
 **Demo do front-end (modo demonstração, sem servidor):** https://camilasatie99.github.io/pequenas-acoes/
 
@@ -17,6 +17,7 @@ Projeto de extensão universitária da UNINTER, agora com back-end em **Python +
 - **Prêmios doados com estoque compartilhado.** O resgate baixa o estoque e os pontos na mesma transação, e gera um código para mostrar à equipe do projeto.
 - **Doações pela plataforma.** Quem quer doar preenche um formulário. A equipe aprova e o item entra no estoque.
 - **Área da equipe.** Rotas de administração para aprovar doações e registrar a entrega dos prêmios pelo código.
+- **Assistente com IA.** O responsável pergunta "Como a Ana foi nesta semana?" e recebe um resumo e sugestões de missões. O agente consulta os dados por ferramentas, só lê, não vê nomes reais e tem cada sugestão conferida no banco. Detalhes em [docs/ASSISTENTE.md](docs/ASSISTENTE.md).
 - **Impacto.** Total de crianças, missões confirmadas, tempo longe das telas, prêmios e itens doados.
 
 ![Missões de hoje, com filtros por tipo e o estado de cada missão](docs/tela-missoes.png)
@@ -46,7 +47,7 @@ docker compose up --build
 
 Abra http://localhost:8000. O banco fica num volume do Docker, então os dados continuam depois de reiniciar.
 
-Para definir o segredo dos tokens e a conta da equipe, copie `.env.exemplo` para `.env` e troque os valores.
+Para definir o segredo dos tokens, a conta da equipe e a chave do assistente, copie `.env.exemplo` para `.env` e troque os valores. Sem chave, o assistente fica desligado e o resto funciona igual.
 
 ### Sem Docker
 
@@ -69,8 +70,11 @@ Abra o `index.html` direto no navegador. Ele entra no modo demonstração.
 ## Testes
 
 ```bash
-# back-end (26 testes): autenticação, missões, PIN, resgates, doações e regras
+# back-end (39 testes): autenticação, missões, PIN, resgates, doações, regras e assistente
 cd backend && pytest
+
+# avaliação do assistente com o modelo de verdade (precisa de chave)
+cd backend && PA_IA_PROVEDOR=gemini PA_IA_CHAVE=sua-chave python -m avaliacoes.rodar
 
 # regras do front-end (11 testes), com Node.js 18 ou mais novo
 npm test
@@ -88,6 +92,7 @@ A lista completa das rotas, com exemplos, está em [docs/API.md](docs/API.md). R
 | Conta | `POST /api/auth/cadastro`, `POST /api/auth/login`, `GET /api/eu` |
 | Família | `/api/criancas`, `/api/criancas/{id}/conclusoes`, `/api/conclusoes/{id}/decisao`, `/api/criancas/{id}/resgates` |
 | Equipe | `/api/admin/doacoes`, `/api/admin/resgates/{codigo}/entrega` |
+| Assistente | `GET /api/assistente/status`, `POST /api/assistente` |
 
 ### Conta da equipe do projeto
 
@@ -107,6 +112,8 @@ cd backend && flask --app app:create_app criar-admin
 | `backend/app/seguranca.py` | Hash de senha e PIN, emissão e checagem de tokens JWT |
 | `backend/app/db.py` | Conexão, transações e migrações do SQLite |
 | `backend/app/migracoes/` | Estrutura do banco e catálogo inicial em SQL |
+| `backend/app/assistente/` | Agente: ferramentas, laço com limite de passos, validação e clientes do Gemini e do Claude |
+| `backend/avaliacoes/` | Casos de avaliação do assistente com o modelo de verdade |
 | `backend/tests/` | Testes da API com pytest e relógio controlado |
 | `js/fontes.js` | Fonte de dados: API ou demonstração local |
 | `js/logica.js` | Regras do modo demonstração em funções puras |
