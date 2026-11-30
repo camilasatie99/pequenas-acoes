@@ -70,6 +70,18 @@
         <p class="nota">Confirme as missões que a criança realmente fez.</p>
       </div>
       <div id="lista-pendentes"></div>
+      <div class="assistente" id="assistente" hidden>
+        <div class="assistente-topo">
+          <span class="assistente-icone" aria-hidden="true">✨</span>
+          <div><h3>Assistente</h3><p class="nota">Pergunte como as crianças estão indo ou peça ideias de missões. Ele só consulta os dados: confirmar missões continua sendo com o seu PIN.</p></div>
+        </div>
+        <form id="form-assistente" class="form-assistente">
+          <label for="pergunta-assistente" class="sr">Sua pergunta</label>
+          <textarea id="pergunta-assistente" name="pergunta" rows="2" minlength="3" maxlength="500" required placeholder="Ex.: Sugira 3 missões para hoje, de tipos que a criança fez pouco nesta semana."></textarea>
+          <button class="btn btn-azul" type="submit" id="btn-assistente">Perguntar</button>
+        </form>
+        <div id="assistente-resposta" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="wrap bloco" id="loja" aria-labelledby="loja-h">

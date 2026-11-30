@@ -54,6 +54,7 @@
     desenharFiltros();
     desenharMissoes();
     desenharPendentes();
+    desenharAssistente();
     desenharPremios();
     desenharImpacto();
     desenharDoacao();
@@ -161,6 +162,25 @@
           <button class="btn btn-nao" type="button" data-decidir="nao" data-id="${esc(item.id)}">Não fez</button>
         </div></div>`;
     }).join('')}</div>`;
+  }
+
+  function desenharAssistente() {
+    $('#assistente').hidden = !(vm.modo === 'api' && vm.conta && vm.assistente);
+  }
+
+  function mostrarRespostaAssistente(r) {
+    const cards = r.sugestoes.map((s) => `<li class="sugestao">
+        <span class="avatar" aria-hidden="true">${esc(s.avatar)}</span>
+        <div><b>${esc(s.icone)} ${esc(s.titulo)}</b> <small>para ${esc(s.crianca)} · +${s.pontos} pontos</small>
+          <p>${esc(s.motivo)}</p></div>
+        <button class="btn-mini" type="button" data-ir-crianca="${esc(s.criancaId)}" data-ir-missao="${esc(s.missaoId)}">Ver missão</button>
+      </li>`).join('');
+    const restantes = r.uso.perguntasRestantesHoje;
+    $('#assistente-resposta').innerHTML = `<div class="resposta-ia">
+        <p>${esc(r.resposta).replace(/\n/g, '<br>')}</p>
+        ${cards ? `<ul class="sugestoes">${cards}</ul>` : ''}
+        <small class="nota">${restantes === 1 ? 'Resta 1 pergunta hoje.' : `Restam ${restantes} perguntas hoje.`} As sugestões foram conferidas com o catálogo antes de aparecer aqui.</small>
+      </div>`;
   }
 
   function motivoBloqueio(pr) {
@@ -312,6 +332,22 @@
     } catch (e) { $('#doacao-retorno').textContent = e.message; }
   });
 
+  /* ---------- Assistente (modo API) ---------- */
+  $('#form-assistente').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const botao = $('#btn-assistente');
+    const pergunta = $('#pergunta-assistente').value.trim();
+    botao.disabled = true; botao.textContent = 'Pensando...';
+    $('#assistente-resposta').innerHTML = '<p class="nota">Consultando os dados das crianças...</p>';
+    try {
+      mostrarRespostaAssistente(await fonte.perguntarAssistente(pergunta));
+    } catch (e) {
+      $('#assistente-resposta').innerHTML = `<p class="erro">${esc(e.message)}</p>`;
+    } finally {
+      botao.disabled = false; botao.textContent = 'Perguntar';
+    }
+  });
+
   /* ---------- Cliques ---------- */
   document.addEventListener('click', async (ev) => {
     const alvo = ev.target.closest('button');
@@ -325,6 +361,16 @@
     if (ds.perfilEscolher) {
       fechar('dlg-perfil');
       return executar(() => fonte.escolherPerfil(ds.perfilEscolher), () => aviso(`Olá, ${vm.perfil.nome}!`));
+    }
+
+    if (ds.irMissao) {
+      await executar(() => fonte.escolherPerfil(ds.irCrianca));
+      filtro = 'todas'; desenharFiltros(); desenharMissoes();
+      const botao = document.querySelector(`[data-fazer="${CSS.escape(ds.irMissao)}"]`);
+      const cartao = (botao || document.getElementById('missoes')).closest('article') || document.getElementById('missoes');
+      cartao.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cartao.classList.add('destaque'); setTimeout(() => cartao.classList.remove('destaque'), 1800);
+      return;
     }
 
     if (ds.filtro) { filtro = ds.filtro; desenharFiltros(); return desenharMissoes(); }

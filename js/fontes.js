@@ -42,7 +42,7 @@
         }
         const impacto = L.impacto(estado);
         return {
-          modo: 'local', conta: null, temPin: !!estado.pin, perfil,
+          modo: 'local', conta: null, temPin: !!estado.pin, perfil, assistente: false,
           perfis: estado.perfis.map(({ id, nome, avatar, pontos }) => ({ id, nome, avatar, pontos })),
           missoes: D.DESAFIOS,
           premios: D.PREMIOS.map((pr) => ({ ...pr, estoque: estado.estoque[pr.id] || 0 })),
@@ -93,8 +93,9 @@
     return {
       modo: 'api',
       async carregar() {
-        const [m, p, i] = await Promise.all([pedir('GET', '/missoes'), pedir('GET', '/premios'), pedir('GET', '/impacto')]);
-        const vm = { modo: 'api', conta: null, temPin: true, perfil: null, perfis: [], missoes: m.missoes, premios: p.premios, pendentes: [], impacto: i };
+        const [m, p, i, ia] = await Promise.all([pedir('GET', '/missoes'), pedir('GET', '/premios'), pedir('GET', '/impacto'),
+          pedir('GET', '/assistente/status').catch(() => ({ ligado: false }))]);
+        const vm = { modo: 'api', conta: null, temPin: true, perfil: null, perfis: [], missoes: m.missoes, premios: p.premios, pendentes: [], impacto: i, assistente: !!ia.ligado };
         if (!token) return vm;
         try {
           const [eu, cr, pe] = await Promise.all([pedir('GET', '/eu'), pedir('GET', '/criancas'), pedir('GET', '/conclusoes/pendentes')]);
@@ -121,7 +122,8 @@
       async concluir(missaoId) { await pedir('POST', `/criancas/${perfilAtivo}/conclusoes`, { missaoId }); },
       async decidir(id, pin, aprovar) { await pedir('POST', `/conclusoes/${id}/decisao`, { pin, aprovar }); },
       async resgatar(premioId) { return (await pedir('POST', `/criancas/${perfilAtivo}/resgates`, { premioId })).codigo; },
-      async doar(dados) { return pedir('POST', '/doacoes', dados); }
+      async doar(dados) { return pedir('POST', '/doacoes', dados); },
+      async perguntarAssistente(pergunta) { return pedir('POST', '/assistente', { pergunta }); }
     };
   }
 

@@ -244,3 +244,21 @@ dialog form .btn { width: 100%; }
 .form-doacao input:focus, .form-doacao textarea:focus { outline: none; border-color: var(--amarelo); }
 .btn-amarelo { background: var(--amarelo); color: var(--amarelo-tinta); justify-self: start; box-shadow: 0 4px 0 #E0A800; }
 .retorno { color: #fff !important; font-weight: 700; min-height: 1.4em; }
+
+/* Assistente (modo API) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.assistente { margin-top: 18px; background: var(--papel); border-radius: var(--raio); border: 2px solid var(--linha); padding: 20px; }
+.assistente-topo { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.assistente-topo h3 { margin: 0 0 2px; }
+.assistente-icone { font-size: 28px; line-height: 1; }
+.form-assistente { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.form-assistente textarea { flex: 1 1 260px; min-width: 0; font: inherit; border: 2px solid var(--linha); border-radius: 12px; padding: 10px 12px; resize: vertical; background: var(--papel); color: var(--tinta); }
+.form-assistente textarea:focus { outline: none; border-color: var(--azul); }
+.resposta-ia { margin-top: 14px; border-top: 2px dashed var(--linha); padding-top: 14px; }
+.resposta-ia > p { margin: 0 0 10px; }
+.sugestoes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.sugestao { display: flex; gap: 10px; align-items: center; border: 2px solid var(--linha); border-radius: 12px; padding: 10px 12px; }
+.sugestao > div { flex: 1; min-width: 0; }
+.sugestao p { margin: 2px 0 0; font-size: 14px; }
+.sugestao small { color: var(--suave, #667); }
+.missao.destaque { outline: 4px solid var(--amarelo); outline-offset: 3px; transition: outline-color .3s; }
