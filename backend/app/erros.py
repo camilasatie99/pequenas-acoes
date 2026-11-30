@@ -29,6 +29,14 @@ class Conflito(ErroDeNegocio):
     status = 409
 
 
+class MuitasTentativas(ErroDeNegocio):
+    status = 429
+
+
+class Indisponivel(ErroDeNegocio):
+    status = 503
+
+
 def _resposta(mensagem: str, codigo: str, status: int, detalhes=None):
     corpo = {"erro": mensagem, "codigo": codigo}
     if detalhes:

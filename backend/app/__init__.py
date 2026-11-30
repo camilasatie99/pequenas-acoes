@@ -26,6 +26,10 @@ def create_app(config: dict | None = None) -> Flask:
         RELOGIO=agora_local,
         ADMIN_EMAIL=os.environ.get("PA_ADMIN_EMAIL"),
         ADMIN_SENHA=os.environ.get("PA_ADMIN_SENHA"),
+        IA_PROVEDOR=os.environ.get("PA_IA_PROVEDOR"),
+        IA_CHAVE=os.environ.get("PA_IA_CHAVE"),
+        IA_MODELO=os.environ.get("PA_IA_MODELO"),
+        IA_LIMITE_DIA=int(os.environ.get("PA_IA_LIMITE_DIA", "20")),
         JSON_SORT_KEYS=False,
     )
     if config:
@@ -37,8 +41,8 @@ def create_app(config: dict | None = None) -> Flask:
     app.teardown_appcontext(banco.fechar)
     erros.registrar(app)
 
-    from .rotas import admin, auth, familia, publico
-    for modulo in (publico, auth, familia, admin):
+    from .rotas import admin, assistente, auth, familia, publico
+    for modulo in (publico, auth, familia, admin, assistente):
         app.register_blueprint(modulo.bp)
 
     from .comandos import garantir_admin, registrar_comandos

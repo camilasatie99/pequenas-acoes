@@ -79,3 +79,7 @@ class NovaDoacao(Base):
 class DecisaoDoacao(Base):
     aprovar: bool
     premio_id: str | None = Field(default=None, alias="premioId")
+
+
+class PerguntaAssistente(Base):
+    pergunta: str = Field(min_length=3, max_length=500)
